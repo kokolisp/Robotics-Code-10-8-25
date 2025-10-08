@@ -1,0 +1,100 @@
+#include <kipr/wombat.h>
+// Declaring variables
+int lmotor = 3;
+int rmotor = 0;
+int lspeed = 70;
+int ruspeed = 90;
+int rspeed = 100;
+int lbspeed = -100;
+int rbspeed = -100;
+int lltspeed = -77;
+int rltspeed = 99;
+int pausetime = 1000;
+int backtime = 500;
+int fortime = 1500;
+int turntime = 10;
+int timer = 307;
+int count = 0;
+int lsensor = 9;
+int rsensor = 0;
+//FUNCTION DEFINITIONS
+void forward()
+{
+    printf("MOVING FORWARD\n");
+    motor(rmotor,rspeed);
+    motor(lmotor,lspeed);
+    ao();
+}
+void uforward()
+{
+    printf("MOVING UFORWARD\n");
+    motor(rmotor,rspeed);
+    motor(lmotor,lspeed);
+    msleep(fortime);
+    ao();
+}
+void backward()
+{
+printf("MOVING BACKWARD\n");
+    motor(rmotor,rbspeed);
+    motor(lmotor,lbspeed);
+    msleep(backtime);
+    ao();
+}
+void lturn()
+{
+    printf("TURNING LEFT\n");
+    motor(rmotor,rltspeed);
+    motor(lmotor,lltspeed);
+    msleep(pausetime);
+    ao();
+}
+void rturn()
+{
+    printf("TURNING RIGHT\n");
+    motor(rmotor, -rltspeed);
+    motor(lmotor, -lltspeed);
+    msleep(pausetime);
+    ao();
+}
+// BIG FUNCTION
+void dwell()
+{
+    while(1)
+    {
+         if(digital(0)==1) //if the button in port 0 is being pressed
+            {
+                backward();
+             lturn();
+             count = count+1;
+          }
+         if(digital(9)==1) //if the button in port 0 is being pressed
+            {
+                backward();
+                 lturn();
+             count = count+1;
+          }
+         if(count==5)
+         {
+            printf("RANDOM\n");
+            rturn();
+            uforward();
+            rturn();
+            uforward();
+            rturn();
+            uforward();
+            lturn();
+            count=0;
+         }
+         else
+         {
+               forward();
+            }
+    }
+}
+int main()
+{
+     shut_down_in(timer);
+     dwell();
+     return 0;
+} 
